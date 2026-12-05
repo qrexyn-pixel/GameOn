@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10111b">
+<title>GameOn - Games</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">🎮 GameOn</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a class="active" href="games.html">Games</a>
+    <a href="about.html">About</a>
+    <a href="upload.html">Upload</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section>
+    <h1 class="section-title">Explore Games</h1>
+    <p class="subtitle">
+      Discover games from independent creators.
+    </p>
+
+    <div class="search-container">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="🔍 Search games, developers, or genres..."
+      >
+      <button type="button" id="clearSearch" class="secondary-button">
+        Clear
+      </button>
+    </div>
+
+    <p id="searchStatus" class="subtitle">
+      Loading games...
+    </p>
+
+    <div class="games" id="gameList">
+      <div class="empty">
+        <h3>Loading GameOn...</h3>
+        <p>Please wait while we load the games.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 GameOn. Made for indie game creators.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

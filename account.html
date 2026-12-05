@@ -5,92 +5,152 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accounts Coming Soon | GameOn</title>
-  <link rel="stylesheet" href="styles.css">
 
   <style>
-    .coming-soon {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #101014;
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #191920;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #292932;
+    }
+
+    .logo {
+      color: #ffffff;
+      font-size: 25px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .back-link {
+      color: #b7b7c5;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .back-link:hover {
+      color: #ffffff;
+    }
+
+    main {
       max-width: 850px;
-      margin: 60px auto;
-      padding: 25px;
+      margin: 75px auto;
+      padding: 20px;
       text-align: center;
     }
 
-    .coming-soon h1 {
-      font-size: 2.5rem;
-      margin-bottom: 12px;
+    .account-icon {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 25px;
+      background: #22222d;
+      border: 1px solid #393947;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .coming-soon .subtitle {
-      color: #aaa;
-      font-size: 1.1rem;
-      margin-bottom: 35px;
+    .account-icon svg {
+      width: 45px;
+      height: 45px;
+      stroke: #a78bfa;
     }
 
-    .account-panel {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 25px;
-      margin: 20px 0;
-      text-align: left;
-    }
-
-    .account-panel h2 {
-      margin-top: 0;
-    }
-
-    .progress-list {
-      list-style: none;
-      padding: 0;
-      margin: 20px 0 0;
-    }
-
-    .progress-list li {
-      padding: 15px;
-      margin: 10px 0;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .progress-status {
+    .status {
       display: inline-block;
-      font-size: 0.8rem;
-      padding: 5px 10px;
-      border-radius: 20px;
-      background: #555;
-      margin-bottom: 8px;
+      background: #29223d;
+      color: #c4a8ff;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 22px;
     }
 
-    .planned {
-      background: #655020;
+    h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      margin-bottom: 18px;
     }
 
-    .coming-note {
-      color: #aaa;
-      margin-top: 25px;
+    .description {
+      color: #aaaab8;
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 620px;
+      margin: 0 auto 45px;
+    }
+
+    .progress-card {
+      background: #191920;
+      border: 1px solid #2b2b36;
+      border-radius: 15px;
+      padding: 28px;
+      text-align: left;
+      margin-bottom: 25px;
+    }
+
+    .progress-card h2 {
+      font-size: 21px;
+      margin-bottom: 22px;
+    }
+
+    .progress-item {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+
+    .progress-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .progress-dot {
+      width: 11px;
+      height: 11px;
+      min-width: 11px;
+      margin-top: 5px;
+      border-radius: 50%;
+      background: #a78bfa;
+    }
+
+    .progress-item h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .progress-item p {
+      color: #9999a8;
+      font-size: 14px;
       line-height: 1.6;
     }
 
-    .back-home {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 12px 22px;
-      border-radius: 8px;
-      background: #ffffff;
-      color: #111;
-      text-decoration: none;
-      font-weight: bold;
+    .note {
+      color: #777785;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 25px;
     }
 
-    @media (max-width: 600px) {
-      .coming-soon {
-        margin: 30px auto;
-        padding: 15px;
-      }
-
-      .coming-soon h1 {
-        font-size: 2rem;
-      }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #666675;
+      font-size: 13px;
     }
   </style>
 </head>
@@ -98,93 +158,90 @@
 <body>
 
   <header>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="games.html">Games</a>
-      <a href="about.html">About</a>
-      <a href="upload.html">Upload</a>
-      <a href="accounts.html">Accounts</a>
-    </nav>
+    <a class="logo" href="index.html">GameOn</a>
+    <a class="back-link" href="index.html">← Back to Home</a>
   </header>
 
-  <main class="coming-soon">
+  <main>
 
-    <h1>Accounts Are Coming Soon!</h1>
+    <div class="account-icon">
+      <svg viewBox="0 0 24 24" fill="none"
+        stroke-width="1.7" stroke-linecap="round"
+        stroke-linejoin="round">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+      </svg>
+    </div>
 
-    <p class="subtitle">
-      We're working on bringing account features to GameOn.
+    <div class="status">IN DEVELOPMENT</div>
+
+    <h1>Accounts Coming Soon!</h1>
+
+    <p class="description">
+      We're working on bringing accounts to GameOn!
+      Soon, you'll be able to create your own account,
+      manage your uploaded games, and enjoy more features.
+      For now, accounts are still under development.
     </p>
 
-    <section class="account-panel">
-      <h2>What's being planned?</h2>
+    <section class="progress-card">
+      <h2>What We're Working On</h2>
 
-      <p>
-        GameOn is preparing a new account system that will give
-        players and developers more control over their experience.
-      </p>
+      <div class="progress-item">
+        <div class="progress-dot"></div>
+        <div>
+          <h3>Account Registration</h3>
+          <p>
+            Creating a way for users to sign up and create
+            their own GameOn accounts.
+          </p>
+        </div>
+      </div>
 
-      <ul>
-        <li>Create an account using email and password</li>
-        <li>Sign in using Google</li>
-        <li>Upload and manage your own games</li>
-        <li>View your submitted games in a personal dashboard</li>
-        <li>Remove your own uploaded games</li>
-      </ul>
+      <div class="progress-item">
+        <div class="progress-dot"></div>
+        <div>
+          <h3>Login System</h3>
+          <p>
+            Allowing users to securely log in and access
+            their personal accounts.
+          </p>
+        </div>
+      </div>
+
+      <div class="progress-item">
+        <div class="progress-dot"></div>
+        <div>
+          <h3>My Games</h3>
+          <p>
+            Giving developers a place to manage their
+            uploaded games.
+          </p>
+        </div>
+      </div>
+
+      <div class="progress-item">
+        <div class="progress-dot"></div>
+        <div>
+          <h3>Game Management</h3>
+          <p>
+            Allowing users to manage or remove their own
+            game submissions.
+          </p>
+        </div>
+      </div>
     </section>
 
-    <section class="account-panel">
-      <h2>Development Progress</h2>
-
-      <p>
-        Here's the planned development roadmap for the account system:
-      </p>
-
-      <ul class="progress-list">
-        <li>
-          <span class="progress-status planned">Current stage</span>
-          <h3>Planning and Design</h3>
-          <p>
-            Preparing how accounts, profiles, and account pages
-            will work.
-          </p>
-        </li>
-
-        <li>
-          <span class="progress-status">Upcoming</span>
-          <h3>Account Creation and Login</h3>
-          <p>
-            Building email/password registration and Google sign-in.
-          </p>
-        </li>
-
-        <li>
-          <span class="progress-status">Upcoming</span>
-          <h3>My Games Dashboard</h3>
-          <p>
-            Allowing users to view and manage games they submitted.
-          </p>
-        </li>
-
-        <li>
-          <span class="progress-status">Upcoming</span>
-          <h3>Testing and Release</h3>
-          <p>
-            Testing account security and making sure everything
-            works before launch.
-          </p>
-        </li>
-      </ul>
-    </section>
-
-    <p class="coming-note">
-      Accounts aren't available yet. We're working on the features
-      and will announce when the account system is ready.
-      Thank you for supporting GameOn!
+    <p class="note">
+      Thank you for your patience and support!
+      We're working to make GameOn even better.
     </p>
-
-    <a href="index.html" class="back-home">Back to Home</a>
 
   </main>
+
+  <footer>
+    © 2026 GameOn. All rights reserved.
+  </footer>
 
 </body>
 </html>

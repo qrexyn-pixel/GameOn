@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10111b">
+<title>GameOn - Upload</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">🎮 GameOn</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="games.html">Games</a>
+    <a href="about.html">About</a>
+    <a class="active" href="upload.html">Upload</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="upload-section">
+
+    <h1 class="section-title">Share Your Game</h1>
+
+    <p class="subtitle">
+      Are you an indie developer? GameOn is your place
+      to showcase your creation.
+    </p>
+
+    <form id="gameForm">
+
+      <label for="gameName">Game Name *</label>
+      <input
+        id="gameName"
+        type="text"
+        maxlength="100"
+        placeholder="Enter your game name"
+        required
+      >
+
+      <label for="developer">Developer Name *</label>
+      <input
+        id="developer"
+        type="text"
+        maxlength="100"
+        placeholder="Your developer name"
+        required
+      >
+
+      <label for="description">Game Description *</label>
+      <textarea
+        id="description"
+        maxlength="2000"
+        placeholder="Tell us about your game"
+        required
+      ></textarea>
+
+      <label for="coverImage">Game Cover Image URL</label>
+      <input
+        id="coverImage"
+        type="url"
+        placeholder="https://example.com/cover.jpg"
+      >
+
+      <label for="genre">Game Genre *</label>
+      <select id="genre" required>
+        <option value="">Choose a genre</option>
+        <option>Adventure</option>
+        <option>Action</option>
+        <option>Horror</option>
+        <option>RPG</option>
+        <option>Platformer</option>
+        <option>Puzzle</option>
+        <option>Simulation</option>
+        <option>Strategy</option>
+        <option>Other</option>
+      </select>
+
+      <label for="gameLink">Game Link *</label>
+      <input
+        id="gameLink"
+        type="url"
+        placeholder="https://..."
+        required
+      >
+
+      <button
+        class="form-button"
+        id="submitButton"
+        type="submit"
+      >
+        Submit Game
+      </button>
+
+      <div id="message" role="status" aria-live="polite"></div>
+
+    </form>
+
+    <p class="subtitle">
+      All submitted games must be reviewed before appearing
+      on GameOn.
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+  © 2026 GameOn. Made for indie game creators.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

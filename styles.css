@@ -441,3 +441,19 @@ footer {
   }
   }
   
+.account-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  padding: 9px;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.account-nav:hover {
+  background: #30303c;
+  color: #a78bfa;
+  }
+

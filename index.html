@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10111b">
 <meta name="description" content="Discover and share indie games on GameOn.">
+
 <title>GameOn - Indie Games</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -112,6 +113,38 @@ button:disabled {
   line-height: 1.6;
 }
 
+/* SEARCH BAR */
+
+.search-container {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+  align-items: center;
+}
+
+.search-container input {
+  flex: 1;
+  margin: 0;
+}
+
+.clear-search {
+  padding: 13px 17px;
+  background: #303247;
+  white-space: nowrap;
+}
+
+.clear-search:hover {
+  background: #42445c;
+}
+
+.search-status {
+  color: #999db2;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* GAME GRID */
+
 .games {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -195,6 +228,48 @@ button:disabled {
   background: #a18cff;
 }
 
+/* ABOUT SECTION */
+
+.about-section {
+  margin-top: 50px;
+  background: #191b29;
+  border: 1px solid #303247;
+  padding: 30px;
+  border-radius: 15px;
+}
+
+.about-section h2 {
+  margin-top: 0;
+  font-size: 25px;
+  color: #b6a4ff;
+}
+
+.about-section p {
+  color: #b4b5c7;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.about-feature {
+  margin-top: 20px;
+  padding: 16px;
+  background: #10111b;
+  border-radius: 10px;
+  border: 1px solid #303247;
+}
+
+.about-feature h3 {
+  margin-top: 0;
+  color: white;
+  font-size: 16px;
+}
+
+.about-feature p {
+  margin-bottom: 0;
+}
+
+/* UPLOAD SECTION */
+
 .upload-section {
   margin-top: 50px;
   background: #191b29;
@@ -272,6 +347,8 @@ textarea {
   color: #c7b9ff;
 }
 
+/* FOOTER */
+
 footer {
   text-align: center;
   padding: 28px 15px;
@@ -279,6 +356,11 @@ footer {
   border-top: 1px solid #303247;
   margin-top: 50px;
   font-size: 13px;
+}
+
+footer a {
+  color: #a18cff;
+  text-decoration: none;
 }
 
 @media (max-width: 700px) {
@@ -291,6 +373,11 @@ footer {
   nav {
     width: 100%;
     justify-content: space-between;
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 13px;
   }
 
   .hero {
@@ -310,7 +397,8 @@ footer {
     padding: 25px 15px;
   }
 
-  .upload-section {
+  .upload-section,
+  .about-section {
     padding: 19px;
   }
 }
@@ -319,11 +407,21 @@ footer {
   .games {
     grid-template-columns: 1fr;
   }
+
+  .search-container {
+    flex-wrap: wrap;
+  }
+
+  .search-container input {
+    flex-basis: 100%;
+  }
 }
 </style>
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header>
   <div class="logo">🎮 GameOn</div>
@@ -331,11 +429,15 @@ footer {
   <nav>
     <a href="#home">Home</a>
     <a href="#games">Games</a>
+    <a href="#about">About</a>
     <a href="#upload">Upload</a>
   </nav>
 </header>
 
+<!-- HERO -->
+
 <section class="hero" id="home">
+
   <h1>Discover Indie Games.</h1>
 
   <p>
@@ -347,24 +449,118 @@ footer {
   <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
     Explore Games
   </button>
+
 </section>
 
 <main class="container">
 
+  <!-- GAMES SECTION -->
+
   <section id="games">
+
     <h2 class="section-title">Explore Games</h2>
 
     <p class="subtitle">
       Discover games from independent creators.
     </p>
 
+    <!-- SEARCH BAR -->
+
+    <div class="search-container">
+
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="🔍 Search games, developers, or genres..."
+        aria-label="Search games"
+      >
+
+      <button
+        type="button"
+        class="clear-search"
+        id="clearSearch"
+      >
+        Clear
+      </button>
+
+    </div>
+
+    <p class="search-status" id="searchStatus" aria-live="polite">
+      Loading games...
+    </p>
+
+    <!-- GAME LIST -->
+
     <div class="games" id="gameList">
+
       <div class="empty">
         <h3>Loading GameOn...</h3>
         <p>Please wait while we load the games.</p>
       </div>
+
     </div>
+
   </section>
+
+  <!-- ABOUT SECTION -->
+
+  <section class="about-section" id="about">
+
+    <h2>About GameOn</h2>
+
+    <p>
+      Welcome to GameOn! A platform dedicated to discovering
+      and sharing indie games made by independent developers.
+    </p>
+
+    <p>
+      We believe that every game creator deserves a place
+      to showcase their creativity, ideas, and hard work.
+      Whether you're a developer or someone who simply
+      enjoys playing games, GameOn is a place for you.
+    </p>
+
+    <div class="about-feature">
+
+      <h3>🎮 Discover Games</h3>
+
+      <p>
+        Explore unique indie games from different developers
+        and discover your next favorite game.
+      </p>
+
+    </div>
+
+    <div class="about-feature">
+
+      <h3>🚀 Share Your Creations</h3>
+
+      <p>
+        Independent developers can submit their games
+        and introduce their creations to the GameOn community.
+      </p>
+
+    </div>
+
+    <div class="about-feature">
+
+      <h3>⭐ Reviewed Submissions</h3>
+
+      <p>
+        Submitted games are reviewed before they appear
+        publicly on the website.
+      </p>
+
+    </div>
+
+    <p>
+      Thank you for visiting GameOn and supporting
+      independent game creators!
+    </p>
+
+  </section>
+
+  <!-- UPLOAD SECTION -->
 
   <section class="upload-section" id="upload">
 
@@ -378,6 +574,7 @@ footer {
     <form id="gameForm">
 
       <label for="gameName">Game Name *</label>
+
       <input
         id="gameName"
         type="text"
@@ -387,6 +584,7 @@ footer {
       >
 
       <label for="developer">Developer Name *</label>
+
       <input
         id="developer"
         type="text"
@@ -396,6 +594,7 @@ footer {
       >
 
       <label for="description">Game Description *</label>
+
       <textarea
         id="description"
         maxlength="2000"
@@ -404,6 +603,7 @@ footer {
       ></textarea>
 
       <label for="coverImage">Game Cover Image URL</label>
+
       <input
         id="coverImage"
         type="url"
@@ -411,7 +611,9 @@ footer {
       >
 
       <label for="genre">Game Genre *</label>
+
       <select id="genre" required>
+
         <option value="">Choose a genre</option>
         <option>Adventure</option>
         <option>Action</option>
@@ -422,9 +624,11 @@ footer {
         <option>Simulation</option>
         <option>Strategy</option>
         <option>Other</option>
+
       </select>
 
       <label for="gameLink">Game Link *</label>
+
       <input
         id="gameLink"
         type="url"
@@ -432,7 +636,11 @@ footer {
         required
       >
 
-      <button class="form-button" id="submitButton" type="submit">
+      <button
+        class="form-button"
+        id="submitButton"
+        type="submit"
+      >
         Submit Game
       </button>
 
@@ -449,8 +657,14 @@ footer {
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
   © 2026 GameOn. Made for indie game creators.
+  <br><br>
+  <a href="#about">About GameOn</a>
+  ·
+  <a href="#home">Back to top ↑</a>
 </footer>
 
 <script>
@@ -463,23 +677,258 @@ const SUPABASE_URL = "https://kywtxaxtnrarqiowxttc.supabase.co";
 
 const SUPABASE_KEY = "sb_publishable_InpMkwuevsRQzqIoO3pwcQ_wJaFjQa7";
 
-// Initialize database
-
 const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
+
+// ======================================
+// GAME DATA
+// ======================================
+
+let allGames = [];
+
 
 // ======================================
 // MESSAGE DISPLAY
 // ======================================
 
 function showMessage(text, type) {
+
   const message = document.getElementById("message");
 
   message.textContent = text;
   message.className = type;
+
 }
+
+
+// ======================================
+// DISPLAY EMPTY MESSAGE
+// ======================================
+
+function showEmpty(title, description) {
+
+  const gameList = document.getElementById("gameList");
+
+  gameList.innerHTML = "";
+
+  const empty = document.createElement("div");
+  empty.className = "empty";
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = description;
+
+  empty.append(heading, paragraph);
+
+  gameList.appendChild(empty);
+
+}
+
+
+// ======================================
+// CREATE GAME CARD
+// ======================================
+
+function createGameCard(game) {
+
+  const card = document.createElement("article");
+  card.className = "game-card";
+
+  if (game.cover_image) {
+
+    try {
+
+      const imageURL = new URL(game.cover_image);
+
+      if (imageURL.protocol === "https:") {
+
+        const image = document.createElement("img");
+
+        image.className = "game-cover";
+        image.src = imageURL.href;
+        image.alt = game.game_name + " cover";
+        image.loading = "lazy";
+        image.referrerPolicy = "no-referrer";
+
+        image.onerror = () => image.remove();
+
+        card.appendChild(image);
+
+      }
+
+    } catch (error) {
+      console.warn("Invalid game cover image:", error);
+    }
+
+  }
+
+  const info = document.createElement("div");
+  info.className = "game-info";
+
+  const title = document.createElement("h3");
+  title.textContent = game.game_name || "Untitled Game";
+
+  const developer = document.createElement("p");
+  developer.textContent = "Developer: " + (game.developer || "Unknown");
+
+  const genre = document.createElement("span");
+  genre.className = "genre-tag";
+  genre.textContent = game.genre || "Indie Game";
+
+  const description = document.createElement("p");
+  description.textContent = game.description || "";
+
+  const link = document.createElement("a");
+
+  try {
+
+    const gameURL = new URL(game.game_link);
+
+    if (gameURL.protocol !== "https:") {
+      throw new Error("Invalid game link");
+    }
+
+    link.href = gameURL.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "play-link";
+    link.textContent = "View Game";
+
+  } catch (error) {
+
+    link.textContent = "Game link unavailable";
+    link.className = "play-link";
+    link.style.opacity = "0.5";
+
+  }
+
+  info.append(title, developer, genre, description, link);
+
+  card.appendChild(info);
+
+  return card;
+
+}
+
+
+// ======================================
+// DISPLAY GAMES
+// ======================================
+
+function displayGames(games) {
+
+  const gameList = document.getElementById("gameList");
+  const searchStatus = document.getElementById("searchStatus");
+
+  gameList.innerHTML = "";
+
+  if (games.length === 0) {
+
+    const searchValue = document.getElementById("searchInput").value.trim();
+
+    if (searchValue) {
+
+      showEmpty(
+        "No games found.",
+        "Try another game name, developer, or genre."
+      );
+
+      searchStatus.textContent = "No matching games found.";
+
+    } else {
+
+      showEmpty(
+        "No games available yet.",
+        "Be among the first to discover indie games on GameOn!"
+      );
+
+      searchStatus.textContent = "No games published yet.";
+
+    }
+
+    return;
+
+  }
+
+  games.forEach(game => {
+
+    gameList.appendChild(createGameCard(game));
+
+  });
+
+  searchStatus.textContent =
+    "Showing " + games.length +
+    (games.length === 1 ? " game." : " games.");
+
+}
+
+
+// ======================================
+// SEARCH GAMES
+// ======================================
+
+function searchGames() {
+
+  const searchValue = document
+    .getElementById("searchInput")
+    .value
+    .trim()
+    .toLowerCase();
+
+  if (!searchValue) {
+
+    displayGames(allGames);
+    return;
+
+  }
+
+  const filteredGames = allGames.filter(game => {
+
+    const searchableText = [
+
+      game.game_name,
+      game.developer,
+      game.description,
+      game.genre
+
+    ].join(" ").toLowerCase();
+
+    return searchableText.includes(searchValue);
+
+  });
+
+  displayGames(filteredGames);
+
+}
+
+
+// ======================================
+// SEARCH EVENT LISTENERS
+// ======================================
+
+document.getElementById("searchInput").addEventListener(
+  "input",
+  searchGames
+);
+
+document.getElementById("clearSearch").addEventListener(
+  "click",
+  function() {
+
+    document.getElementById("searchInput").value = "";
+
+    searchGames();
+
+    document.getElementById("searchInput").focus();
+
+  }
+);
+
 
 // ======================================
 // LOAD APPROVED GAMES
@@ -487,7 +936,7 @@ function showMessage(text, type) {
 
 async function loadGames() {
 
-  const gameList = document.getElementById("gameList");
+  const searchStatus = document.getElementById("searchStatus");
 
   try {
 
@@ -499,62 +948,140 @@ async function loadGames() {
 
     if (error) throw error;
 
-    gameList.innerHTML = "";
+    allGames = data || [];
 
-    if (!data || data.length === 0) {
+    searchGames();
 
-      gameList.innerHTML = `
-        <div class="empty">
-          <h3>No games available yet.</h3>
-          <p>
-            Be among the first to discover indie games
-            on GameOn!
-          </p>
-        </div>
-      `;
+  } catch (error) {
 
-      return;
-    }
+    console.error("Game loading error:", error);
 
-    data.forEach(game => {
+    showEmpty(
+      "Unable to load games.",
+      "Please try again later."
+    );
 
-      const card = document.createElement("article");
-      card.className = "game-card";
+    searchStatus.textContent = "There was a problem loading games.";
 
-      if (game.cover_image) {
+  }
 
-        const image = document.createElement("img");
+}
 
-        image.className = "game-cover";
-        image.src = game.cover_image;
-        image.alt = game.game_name + " cover";
-        image.loading = "lazy";
-        image.referrerPolicy = "no-referrer";
 
-        image.onerror = () => image.remove();
+// ======================================
+// SUBMIT A GAME
+// ======================================
 
-        card.appendChild(image);
+document.getElementById("gameForm").addEventListener(
+  "submit",
+  async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById("submitButton");
+
+    const gameName = document.getElementById("gameName").value.trim();
+
+    const developer = document.getElementById("developer").value.trim();
+
+    const description = document.getElementById("description").value.trim();
+
+    const gameLink = document.getElementById("gameLink").value.trim();
+
+    const coverImage = document.getElementById("coverImage").value.trim();
+
+    const genre = document.getElementById("genre").value;
+
+    try {
+
+      const gameURL = new URL(gameLink);
+
+      if (gameURL.protocol !== "https:") {
+
+        throw new Error("Game links must use HTTPS.");
+
       }
 
-      const info = document.createElement("div");
-      info.className = "game-info";
+      if (coverImage) {
 
-      const title = document.createElement("h3");
-      title.textContent = game.game_name;
+        const imageURL = new URL(coverImage);
 
-      const developer = document.createElement("p");
-      developer.textContent = "Developer: " + game.developer;
+        if (imageURL.protocol !== "https:") {
 
-      const description = document.createElement("p");
-      description.textContent = game.description;
+          throw new Error("Cover image links must use HTTPS.");
 
-      const genre = document.createElement("span");
-      genre.className = "genre-tag";
-      genre.textContent = game.genre || "Indie Game";
+        }
 
-      const link = document.createElement("a");
+      }
 
-      link.className = "play-link";
+      if (!gameName || !developer || !description || !genre) {
+
+        throw new Error("Please complete all required fields.");
+
+      }
+
+      button.disabled = true;
+      button.textContent = "Submitting...";
+
+      showMessage(
+        "Sending your game submission...",
+        "info"
+      );
+
+      const { error } = await db
+        .from("games")
+        .insert({
+
+          game_name: gameName,
+          developer: developer,
+          description: description,
+          game_link: gameURL.href,
+          cover_image: coverImage || null,
+          genre: genre,
+          status: "pending"
+
+        });
+
+      if (error) throw error;
+
+      showMessage(
+        "Success! Your game has been submitted and is waiting for approval.",
+        "success"
+      );
+
+      this.reset();
+
+    } catch (error) {
+
+      console.error("Submission error:", error);
+
+      showMessage(
+        "Submission failed: " + error.message,
+        "error"
+      );
+
+    } finally {
+
+      button.disabled = false;
+      button.textContent = "Submit Game";
+
+    }
+
+  }
+);
+
+
+// ======================================
+// START GAMEON
+// ======================================
+
+loadGames();
+
+</script>
+
+</body>
+</html>
+Name = "play-link";
       link.href = game.game_link;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
